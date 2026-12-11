@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DARIMK3 | Official Hub</title>
+  <style>
+    :root { --bg:#16111c; --card:#1f1729; --soft:#110d17; --bd:#38284a; --acc:#ff7518; --tx:#f5effa; --mu:#b4a4c7; --bt:#160d06; }
+    [data-theme="christmas"] { --bg:#101e19; --card:#162922; --soft:#0c1713; --bd:#254539; --acc:#ff4d5a; --tx:#effaf5; --mu:#9ec2b3; --bt:#fff; }
+    [data-theme="diwali"] { --bg:#1b1510; --card:#261d15; --soft:#130e0a; --bd:#473524; --acc:#ffb703; --tx:#fff8eb; --mu:#cbb897; --bt:#1c1203; }
+    [data-theme="holi"] { --bg:#171321; --card:#221b30; --soft:#110d19; --bd:#3c2e57; --acc:#ff4fd8; --tx:#fdf2fc; --mu:#c5add1; --bt:#190516; }
+    [data-theme="eid"] { --bg:#0f1c1a; --card:#152724; --soft:#0a1412; --bd:#23423d; --acc:#2ec4b6; --tx:#eefbf9; --mu:#9bc4be; --bt:#061c19; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:"Segoe UI",sans-serif; }
+    body { background:var(--bg); color:var(--tx); min-height:100vh; }
+    .top { height:54px; background:var(--soft); border-bottom:1px solid var(--bd); display:flex; align-items:center; justify-content:space-between; padding:0 16px; position:sticky; top:0; z-index:20; }
+    .left { display:flex; align-items:center; gap:10px; }
+    .mbtn { width:34px; height:34px; border-radius:6px; background:var(--card); border:1px solid var(--bd); color:var(--tx); font-size:17px; cursor:pointer; }
+    .pill { font-size:12px; padding:4px 10px; border-radius:999px; border:1px solid var(--acc); color:var(--acc); font-weight:700; }
+    .right { display:flex; align-items:center; gap:10px; font-size:13px; }
+    .guest { color:var(--acc); font-weight:700; }
+    .lbtn { background:var(--card); color:var(--tx); border:1px solid var(--bd); padding:5px 10px; border-radius:6px; cursor:pointer; }
+    .bg-dim { display:none; position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:30; }
+    .bg-dim.open { display:block; }
+    .drawer { position:fixed; top:0; left:-265px; width:260px; height:100%; background:var(--soft); border-right:1px solid var(--bd); z-index:40; padding:16px; transition:left .2s; overflow-y:auto; }
+    .drawer.open { left:0; }
+    .dhead { display:flex; justify-content:space-between; align-items:center; padding-bottom:10px; margin-bottom:14px; border-bottom:1px solid var(--bd); font-size:13px; font-weight:800; color:var(--mu); }
+    .xbtn { background:none; border:none; color:var(--mu); font-size:18px; cursor:pointer; }
+    .nav { width:100%; text-align:left; background:var(--card); color:var(--tx); border:1px solid var(--bd); padding:10px 12px; border-radius:7px; margin-bottom:8px; font-size:13px; font-weight:600; cursor:pointer; display:block; text-decoration:none; }
+    .nav.active, .nav:hover { border-color:var(--acc); }
+    .lbl { font-size:11px; color:var(--mu); margin:12px 0 8px; font-weight:700; text-transform:uppercase; }
+    .tgrid { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+    .tbtn { background:var(--card); color:var(--tx); border:1px solid var(--bd); padding:7px; border-radius:6px; font-size:12px; font-weight:600; cursor:pointer; }
+    .tbtn.active { background:var(--acc); color:var(--bt); border-color:var(--acc); }
+    .wrap { max-width:1040px; margin:0 auto; padding:24px 20px 90px; }
+    .stitle { font-size:15px; font-weight:700; margin:22px 0 12px; padding-left:10px; border-left:3px solid var(--acc); }
+    .stitle:first-child { margin-top:0; }
+    .card { background:var(--card); border:1px solid var(--bd); border-radius:8px; padding:18px 20px; }
+    .badge { display:inline-block; font-size:10px; font-weight:800; padding:3px 8px; border-radius:4px; background:var(--acc); color:var(--bt); margin-bottom:8px; }
+    .card h3 { font-size:18px; margin-bottom:6px; }
+    .card p { font-size:13px; color:var(--mu); line-height:1.5; }
+    .g2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px; }
+    .ad { border-style:dashed; text-align:center; padding:22px 16px; }
+    .ad .at { color:var(--acc); font-weight:700; font-size:14px; margin-bottom:4px; }
+    .dl { display:inline-block; margin-top:12px; background:var(--acc); color:var(--bt); text-decoration:none; font-weight:700; font-size:13px; padding:8px 14px; border-radius:6px; }
+    .panel { display:none; }
+    .panel.active { display:block; }
+    .row { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+    .inp { flex:1; min-width:190px; background:var(--soft); border:1px solid var(--bd); color:var(--tx); padding:9px 12px; border-radius:6px; font-size:13px; }
+    .btn { background:var(--acc); color:var(--bt); border:none; padding:9px 16px; border-radius:6px; font-weight:700; cursor:pointer; }
+    .msg { margin-top:10px; font-size:12px; color:var(--acc); }
+    .corner { position:fixed; right:18px; bottom:18px; z-index:25; background:var(--acc); color:var(--bt); text-decoration:none; font-weight:800; font-size:13px; padding:11px 16px; border-radius:10px; box-shadow:0 8px 24px rgba(0,0,0,.45); }
+  </style>
+</head>
+<body data-theme="halloween">
+  <header class="top">
+    <div class="left">
+      <button class="mbtn" id="openBtn">&#9776;</button>
+      <strong>DARIMK3</strong>
+      <span class="pill" id="tBadge">Theme: Halloween</span>
+    </div>
+    <div class="right">
+      <span class="guest" id="uStatus">Guest</span>
+      <button class="lbtn" id="logBtn">Logout</button>
+    </div>
+  </header>
+
+  <div class="bg-dim" id="dim"></div>
+  <aside class="drawer" id="drawer">
+    <div class="dhead"><span>MENU</span><button class="xbtn" id="closeBtn">&times;</button></div>
+    <button class="nav active" data-p="home">Home</button>
+    <button class="nav" data-p="info">DarimK3 Information</button>
+    <button class="nav" data-p="rec">Account Recovery</button>
+    <a class="nav" href="https://drive.google.com/file/d/1tiFJ4U3QoHgY9z_qGML2J4DwjXRkYdBJ/view?usp=sharing" target="_blank" rel="noopener noreferrer">Download Launcher</a>
+    <div class="lbl">Themes (Default: Halloween)</div>
+    <div class="tgrid">
+      <button class="tbtn active" data-t="halloween">Halloween</button>
+      <button class="tbtn" data-t="christmas">Christmas</button>
+      <button class="tbtn" data-t="diwali">Diwali</button>
+      <button class="tbtn" data-t="holi">Holi</button>
+      <button class="tbtn" data-t="eid">Eid</button>
+    </div>
+  </aside>
+
+  <main class="wrap">
+    <section class="panel active" id="p-home">
+      <div class="stitle">Featured</div>
+      <div class="card">
+        <span class="badge">READY TO DOWNLOAD</span>
+        <h3>DarimK3 Minecraft Launcher</h3>
+        <p>Hamara custom Minecraft launcher ab ready hai — Vanilla, Fabric, NeoForge, Forge aur auto FPS boost mods ke saath.</p>
+        <a class="dl" href="https://drive.google.com/file/d/1tiFJ4U3QoHgY9z_qGML2J4DwjXRkYdBJ/view?usp=sharing" target="_blank" rel="noopener noreferrer">Download DarimK3 Launcher</a>
+      </div>
+      <div class="stitle">Videos</div>
+      <div class="g2">
+        <div class="card"><h3>New Video Coming</h3><p>Nayi video jald aane wali hai. Status: Coming Soon</p></div>
+        <div class="card"><h3>Reaction Video Is Coming</h3><p>Reaction video jald aane wali hai. Status: Coming Soon</p></div>
+      </div>
+      <div class="stitle">Ads</div>
+      <div class="card ad"><div class="at">Advertisement / Sponsor Space</div><p>Ads yahan show hongi — Contact: darimkemailforwork@gmail.com</p></div>
+    </section>
+
+    <section class="panel" id="p-info">
+      <div class="stitle">DarimK3 Information</div>
+      <div class="card"><h3>About DarimK3 Hub & Launcher</h3><p>Yahan se tum DarimK3 Launcher installer download kar sakte ho, menu se themes badal sakte ho, aur account recovery check kar sakte ho.</p></div>
+    </section>
+
+    <section class="panel" id="p-rec">
+      <div class="stitle">Account Recovery</div>
+      <div class="card">
+        <h3>Recover Your Account</h3>
+        <p>Apna username ya email daalo aur recovery request tayyar karo.</p>
+        <div class="row">
+          <input class="inp" id="rUser" type="text" placeholder="Username or Email" />
+          <input class="inp" id="rNote" type="text" placeholder="Extra detail / note" />
+          <button class="btn" id="rBtn" type="button">Request Recovery</button>
+        </div>
+        <div class="msg" id="rMsg"></div>
+      </div>
+    </section>
+  </main>
+
+  <a class="corner" href="https://drive.google.com/file/d/1tiFJ4U3QoHgY9z_qGML2J4DwjXRkYdBJ/view?usp=sharing" target="_blank" rel="noopener noreferrer">&#11015; Download Launcher</a>
+
+  <script>
+    const drawer = document.getElementById("drawer"), dim = document.getElementById("dim");
+    const toggleMenu = (s) => { drawer.classList.toggle("open", s); dim.classList.toggle("open", s); };
+    document.getElementById("openBtn").onclick = () => toggleMenu(true);
+    document.getElementById("closeBtn").onclick = () => toggleMenu(false);
+    dim.onclick = () => toggleMenu(false);
+
+    const navs = document.querySelectorAll(".nav[data-p]");
+    const panels = { home: document.getElementById("p-home"), info: document.getElementById("p-info"), rec: document.getElementById("p-rec") };
+    navs.forEach(b => b.onclick = () => {
+      const k = b.dataset.p;
+      Object.values(panels).forEach(p => p.classList.remove("active"));
+      if (panels[k]) panels[k].classList.add("active");
+      navs.forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      toggleMenu(false);
+    });
+
+    const tNames = { halloween:"Halloween", christmas:"Christmas", diwali:"Diwali", holi:"Holi", eid:"Eid" };
+    const tBtns = document.querySelectorAll(".tbtn"), tBadge = document.getElementById("tBadge");
+    const setTheme = (k) => {
+      const key = tNames[k] ? k : "halloween";
+      document.body.setAttribute("data-theme", key);
+      tBadge.textContent = "Theme: " + tNames[key];
+      tBtns.forEach(x => x.classList.toggle("active", x.dataset.t === key));
+      try { localStorage.setItem("dk_theme", key); } catch (e) {}
+    };
+    tBtns.forEach(b => b.onclick = () => setTheme(b.dataset.t));
+    try { setTheme(localStorage.getItem("dk_theme") || "halloween"); } catch (e) { setTheme("halloween"); }
+
+    document.getElementById("rBtn").onclick = () => {
+      const u = document.getElementById("rUser").value.trim(), n = document.getElementById("rNote").value.trim(), m = document.getElementById("rMsg");
+      m.textContent = u ? `Recovery request ready for "${u}"${n ? " (" + n + ")" : ""}. Contact darimkemailforwork@gmail.com` : "Pehle username ya email likho.";
+    };
+
+    const uSt = document.getElementById("uStatus"), lBtn = document.getElementById("logBtn");
+    lBtn.onclick = () => {
+      const g = uSt.textContent === "Guest";
+      uSt.textContent = g ? "Signed Out" : "Guest";
+      lBtn.textContent = g ? "Guest Login" : "Logout";
+    };
+  </script>
+</body>
+</html>
